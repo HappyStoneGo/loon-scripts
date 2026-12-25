@@ -96,9 +96,10 @@ function creditInfo(d){
 }
 function fetchBalance(acct, cb){
   var h=headers(acct);
-  h["X-Product"]="WorkBuddy"; h["X-IDE-Name"]="WorkBuddy"; h["X-IDE-Type"]="WorkBuddy";
+  h["User-Agent"]="WorkBuddy/5.12.3"; h["X-Product"]="WorkBuddy"; h["X-IDE-Name"]="WorkBuddy"; h["X-IDE-Type"]="WorkBuddy";
   post(BASE+"/billing/meter/get-user-resource-summary",h,function(err,status,json){
     var d=(json&&json.data)||{};
+    console.log("[WorkBuddy签到] 余额接口 status="+status+" code="+(json&&json.code)+" TotalCredits="+d.TotalCredits);
     var v=(typeof d.TotalCredits==="number")?Math.round(d.TotalCredits*100)/100:null;
     cb(v);
   });
