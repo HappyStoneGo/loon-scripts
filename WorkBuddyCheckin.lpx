@@ -1,13 +1,13 @@
-#!name=WorkBuddy 每日签到
+#!name=WorkBuddy 每日签到 v9
 #!desc=捕获 WorkBuddy token（只存手机本地）并每天 08:05 自动签到、每 4 小时派猫旅行领积分。首次使用先打开一次 WorkBuddy App/小程序/网页抓取 token。
 #!author=Stone 自用
 #!tag=签到
 
 [Script]
-http-request ^https?:\/\/(www\.workbuddy\.cn|copilot\.tencent\.com)\/ script-path=https://cdn.jsdelivr.net/gh/HappyStoneGo/loon-scripts@main/wb_capture_v8.js, tag=WorkBuddy抓Token, enable=true
-cron "5 8 * * *" script-path=https://cdn.jsdelivr.net/gh/HappyStoneGo/loon-scripts@main/wb_checkin_v8.js, tag=WorkBuddy每日签到, enable=true
+http-request ^https?:\/\/(www\.workbuddy\.cn|copilot\.tencent\.com)\/ script-path=https://cdn.jsdelivr.net/gh/HappyStoneGo/loon-scripts@main/wb_capture_v9.js, tag=WorkBuddy抓Token, enable=true
+cron "5 8 * * *" script-path=https://cdn.jsdelivr.net/gh/HappyStoneGo/loon-scripts@main/wb_checkin_v9.js, tag=WorkBuddy每日签到, enable=true
 
-cron "7 */4 * * *" script-path=https://cdn.jsdelivr.net/gh/HappyStoneGo/loon-scripts@main/wb_travel_v8.js, tag=WorkBuddy派猫旅行, enable=true
+cron "7 */4 * * *" script-path=https://cdn.jsdelivr.net/gh/HappyStoneGo/loon-scripts@main/wb_travel_v9.js, tag=WorkBuddy派猫旅行, enable=true
 
 [MITM]
 hostname = www.workbuddy.cn, copilot.tencent.com
