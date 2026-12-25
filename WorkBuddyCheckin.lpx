@@ -1,0 +1,11 @@
+#!name=WorkBuddy 每日签到
+#!desc=捕获 WorkBuddy token（只存手机本地）并每天 08:05 自动签到。首次使用先打开一次 WorkBuddy App/小程序/网页抓取 token。
+#!author=Stone 自用
+#!tag=签到
+
+[Script]
+http-request ^https?:\/\/(www\.workbuddy\.cn|copilot\.tencent\.com)\/ script-path=wb_capture_v2.js, tag=WorkBuddy抓Token, enable=true
+cron "5 8 * * *" script-path=wb_checkin_v2.js, tag=WorkBuddy每日签到, enable=true
+
+[MITM]
+hostname = www.workbuddy.cn, copilot.tencent.com
