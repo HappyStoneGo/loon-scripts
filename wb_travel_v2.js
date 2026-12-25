@@ -8,7 +8,22 @@
 var BASE = "https://www.workbuddy.cn";
 var UA = "WorkBuddy/5.12.3 WorkBuddy/5.12.3 CLI/2.181.0";
 
-function notify(sub, body) { $notification.post("WorkBuddy 猫猫旅行", sub, body); }
+var ACCT = "";
+function notify(sub, body) { $notification.post("WorkBuddy 猫猫旅行" + (ACCT ? " · " + ACCT : ""), sub, body); }
+
+function acctLabel(tok) {
+  try {
+    var p = tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    while (p.length % 4) p += "=";
+    var c = JSON.parse(atob(p));
+    var name = c.nickname || c.name || c.preferred_username || "";
+    if (name) return String(name).slice(0, 20);
+    if (c.email) return String(c.email).split("@")[0].slice(0, 4) + "***";
+    var id = String(c.sub || c.userId || c.uid || "");
+    if (id) return "账号…" + id.slice(-4);
+  } catch (e) {}
+  return "账号未知";
+}
 function uidOf(tok) {
   try {
     var p = tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
@@ -126,6 +141,7 @@ function run(at, retried) {
 }
 
 var at = $persistentStore.read("wb_access_token");
+if (at) ACCT = acctLabel(at);
 if (!at) {
   notify("还没有 Token", "先打开一次 WorkBuddy 抓取 token。");
   $done({});
