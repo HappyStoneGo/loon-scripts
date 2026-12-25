@@ -28,7 +28,7 @@ function headers(at) {
   };
 }
 function post(url, hdrs, cb) {
-  $httpClient.post({ url: url, headers: hdrs, body: "{}", timeout: 20 }, function (err, resp, data) {
+  $httpClient.post({ url: url, headers: hdrs, body: "{}", timeout: 20000 }, function (err, resp, data) {
     if (err) return cb(err, 0, null);
     var json = null;
     try { json = JSON.parse(data); } catch (e) {}
