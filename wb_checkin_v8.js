@@ -100,7 +100,7 @@ function fetchBalance(acct, cb){
   post(BASE+"/billing/meter/get-user-resource-summary",h,function(err,status,json){
     var d=(json&&json.data)||{};
     console.log("[WorkBuddy签到] 余额接口 status="+status+" code="+(json&&json.code)+" TotalCredits="+d.TotalCredits);
-    var v=(typeof d.TotalCredits==="number")?Math.round(d.TotalCredits*100)/100:null;
+    var n=parseFloat(d.TotalCredits); var v=isNaN(n)?null:Math.round(n*100)/100;
     cb(v);
   });
 }
